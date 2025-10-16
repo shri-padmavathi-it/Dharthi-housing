@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <link rel="stylesheet" href="about-page-style.css">
+  <link rel="stylesheet" href="projects-style.css">
+</head>
+<body>
+  <div class="body-bg-blur"></div>
+  <div class="project-list-container">
+    <a href="index.html#services" class="back-link">&larr; Back to Services</a>
+    <h2 id="projects-title"></h2>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+
+  <script>
+    // Example data with images
+    const apartmentProjects = [
+      {
+        title: "Urban Vista",
+        desc: "Affordable homes for families, close to IT hubs.",
+        location: "Udupi",
+        img: "Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png",
+        status: "Upcoming"
+      },
+      {
+        title: "Urban Vista",
+        desc: "Affordable homes for families, close to IT hubs.",
+        location: "Udupi",
+        img: "Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png",
+        status: "Upcoming"
+      }
+    ];
+
+    const layoutProjects = [
+      {
+        title: "Green Meadows",
+        desc: "Gated layout with parks and community facilities.",
+        location: "Kanakapaura",
+        img: "Assests/layout images/IMG-20251016-WA0020.jpg",
+        status: "On going"
+      },
+      {
+        title: "Sunrise Enclave",
+        desc: "Premium plots with wide roads and utilities.",
+        location: "Tumakuru",
+        img: "Assests/layout images/IMG-20251016-WA0027.jpg",
+        status: "Completed"
+      }
+    ];
+
+    // Get type from query
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    let projects = [];
+    let title = "";
+
+    // Set projects and title based on type
+    if (type === "apartment") {
+      projects = apartmentProjects;
+      title = "Apartment Projects";
+      document.querySelector('.body-bg-blur').style.background = "url('Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png') center center/cover no-repeat";
+    } else if (type === "layout") {
+      projects = layoutProjects;
+      title = "Layout Projects";
+      document.querySelector('.body-bg-blur').style.background = "url('Assests/layout images/IMG-20251016-WA0020.jpg') center center/cover no-repeat";
+    } else {
+      title = "Projects";
+      document.querySelector('.body-bg-blur').style.background = "url('Assests/layout images/IMG-20251016-WA0020.jpg') center center/cover no-repeat";
+    }
+
+    document.getElementById('projects-title').textContent = title;
+
+    // Render project cards
+    document.getElementById('projects-grid').innerHTML = projects.map((p, i) => `
+      <a class="project-card" href="project.html?type=${type}&id=${i}">
+        <div class="project-card-img-wrapper">
+          <div class="status-ribbon ${p.status.toLowerCase().replace(' ', '-')}">${p.status}</div>
+          <img class="project-card-img" src="${p.img}" alt="${p.title}">
+        </div>
+        <div class="project-title">${p.title}</div>
+        <div class="project-desc">${p.desc}</div>
+        <div class="project-location">${p.location}</div>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>

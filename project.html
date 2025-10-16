@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Details</title>
+  <link rel="stylesheet" href="about-page-style.css">
+  <link rel="stylesheet" href="project-style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="body-bg-blur" id="body-bg-blur"></div>
+  <div class="project-detail-container">
+    <a href="#" id="back-link" class="back-link">&larr; Back to Projects</a>
+
+    <!-- 🖼 Dynamic Slideshow -->
+    <div class="simple-slideshow" id="simple-slideshow">
+      <button class="simple-slide-btn left" id="slide-prev">&#10094;</button>
+      <button class="simple-slide-btn right" id="slide-next">&#10095;</button>
+    </div>
+
+    <!-- 🏢 Project Content -->
+    <div id="project-detail"></div>
+  </div>
+
+  <script>
+    // ---------------------------
+    // 1️⃣ Back link with type param
+    // ---------------------------
+    const backLink = document.getElementById('back-link');
+    const typeParam = new URLSearchParams(window.location.search).get('type');
+    if (typeParam) {
+      backLink.href = `projects.html?type=${encodeURIComponent(typeParam)}`;
+    } else {
+      backLink.href = `projects.html`;
+    }
+
+    // ---------------------------
+    // 2️⃣ Project Data
+    // ---------------------------
+    const apartmentProjects = [
+      {
+        title: "Urban Vista",
+        desc: "Affordable homes for families, close to IT hubs.",
+        location: "Udupi, Karnataka",
+        details: "Urban Vista features affordable yet modern apartments, children’s play area, community hall, and easy access to public transport.",
+        images: [
+          "Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png",
+          "Assests/layout images/IMG-20251016-WA0018.jpg"
+        ]
+      },
+      {
+        title: "Urban Vista",
+        desc: "Affordable homes for families, close to IT hubs.",
+        location: "Udupi, Karnataka",
+        details: "Urban Vista features affordable yet modern apartments, children’s play area, community hall, and easy access to public transport.",
+        images: [
+          "Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png",
+          "Assests/layout images/IMG-20251016-WA0018.jpg"
+        ]
+      }
+    ];
+
+    const layoutProjects = [
+      {
+        title: "Green Meadows",
+        desc: "Gated layout with parks and community facilities.",
+        location: "Kanakpura",
+        details: "Green Meadows offers premium plots, landscaped parks, jogging tracks, and underground utilities in a secure gated community.",
+        plotSize: "30X40, 40X60, 50X80 sq. ft.",
+        totalLand: "15 acres",
+        amenities: "Landscaped parks, Jogging tracks, Underground utilities, 24/7 Security",
+        images: [
+          "Assests/layout images/IMG-20251016-WA0007.jpg",
+          "Assests/layout images/IMG-20251016-WA0009.jpg",
+          "Assests/layout images/IMG-20251016-WA0010.jpg",
+          "Assests/layout images/IMG-20251016-WA0027.jpg"
+        ]
+      },
+      {
+        title: "Sunrise Enclave",
+        desc: "Premium plots with wide roads and utilities.",
+        location: "Tumakuru",
+        details: "Sunrise Enclave provides spacious plots, wide internal roads, water/electricity connections, and proximity to the airport.",
+        plotSize: "40X60, 60X80 sq. ft.",
+        totalLand: "10 acres",
+        amenities: "Wide roads, Water & electricity, Children’s play area, Clubhouse",
+        images: [
+          "Assests/layout images/IMG-20251016-WA0020.jpg",
+          "Assests/layout images/IMG-20251016-WA0021.jpg",
+          "Assests/layout images/IMG-20251016-WA0022.jpg",
+          "Assests/layout images/IMG-20251016-WA0024.jpg"
+        ]
+      }
+    ];
+
+    // ---------------------------
+    // 3️⃣ Get query params
+    // ---------------------------
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    const id = parseInt(params.get('id'), 10);
+
+    let project;
+    if (type === 'apartment') project = apartmentProjects[id];
+    else if (type === 'layout') project = layoutProjects[id];
+
+    // ---------------------------
+    // 4️⃣ Change Background Based on Type
+    // ---------------------------
+    const bgDiv = document.getElementById('body-bg-blur');
+    if (type === 'apartment') {
+      bgDiv.style.background = "url('Assests/Gemini_Generated_Image_txmu73txmu73txmu-removebg-preview.png') center center/cover no-repeat";
+    } else if (type === 'layout') {
+      bgDiv.style.background = "url('Assests/layout images/IMG-20251016-WA0020.jpg') center center/cover no-repeat";
+    } else {
+      bgDiv.style.background = "url('Assests/layout images/IMG-20251016-WA0020.jpg') center center/cover no-repeat";
+    }
+
+    // ---------------------------
+    // 5️⃣ Render Project Details
+    // ---------------------------
+    if (project) {
+      // Project content
+      document.getElementById('project-detail').innerHTML = `
+        <h1>${project.title}</h1>
+        <h3>${project.location}</h3>
+        <p>${project.desc}</p>
+        <div class="project-full-details">${project.details}</div>
+        <div class="project-attributes">
+          ${project.plotSize ? `<div><strong>Plot Size</strong>${project.plotSize}</div>` : ""}
+          ${project.totalLand ? `<div><strong>Total Land</strong>${project.totalLand}</div>` : ""}
+          ${project.amenities ? `<div><strong>Amenities</strong>${project.amenities}</div>` : ""}
+        </div>
+      `;
+
+      // Slideshow
+      const slideshowContainer = document.getElementById('simple-slideshow');
+
+      // Remove previous slides
+      slideshowContainer.querySelectorAll('.simple-slide-img').forEach(img => img.remove());
+
+      // Add project-specific images
+      project.images.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `${project.title} Slide ${index+1}`;
+        img.className = 'simple-slide-img';
+        if (index === 0) img.classList.add('active');
+        slideshowContainer.appendChild(img);
+      });
+
+      // Slide navigation
+      const slides = document.querySelectorAll('.simple-slide-img');
+      let current = 0;
+      function showSlide(idx) {
+        slides[current].classList.remove('active');
+        current = (idx + slides.length) % slides.length;
+        slides[current].classList.add('active');
+      }
+      document.getElementById('slide-prev').onclick = () => showSlide(current - 1);
+      document.getElementById('slide-next').onclick = () => showSlide(current + 1);
+
+    } else {
+      document.getElementById('project-detail').innerHTML = `<p>Project not found.</p>`;
+    }
+  </script>
+</body>
+</html>
